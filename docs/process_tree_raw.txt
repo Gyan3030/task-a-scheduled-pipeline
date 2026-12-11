@@ -1,0 +1,41 @@
+# Captured 2026-12-10 12:35:52 IST
+
+## pstree: ancestors and children of the Spark driver JVM (pid 9984)
+systemd,1 --switched-root --system --deserialize=59 splash
+  `-systemd,1984 --user
+      `-ptyxis,6014 --gapplication-service
+          `-ptyxis-agent,6024 --socket-fd=3 --rlimit-nofile=1024
+              `-bash,6423
+                  `-airflow,7591/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.
+                      `-airflow,7598/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.
+                          `-python,7618 -cimport sys; from multiprocessing.forkserver import main
+                              `-airflow worker ,8225
+                                  `-airflow worker ,9975
+                                      `-bash,9977 ...
+                                          `-java,9984 -cp...
+                                              `-python3,10045 ...
+
+## ps: pid, parent pid, user, command
+   7591    6423 gyan              |   \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow standalone
+   7597    7591 gyan              |       \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow dag-processor
+   7598    7591 gyan              |       \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow scheduler
+   7618    7598 gyan              |       |   \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(7, 9, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin', '/usr/lib/python314.zip', '/usr/lib/python3.14', '/usr/lib/python3.14/lib-dynload', '/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/lib/python3.14/site-packages', '/home/gyan/airflow-taskA/config', '/home/gyan/airflow-taskA/plugins'], 'main_path': '/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow', 'authkey_r': 11}) /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow scheduler
+   7659    7618 gyan              |       |       \_ airflow serve-logs
+   8224    7618 gyan              |       |       \_ airflow worker -- LocalExecutor: <idle>
+   8225    7618 gyan              |       |       \_ airflow worker -- LocalExecutor: 01a25ec5-0251-7b48-aa25-4bd882d77380
+   9975    8225 gyan              |       |       |   \_ airflow worker -- 01a25ec5-0251-7b48-aa25-4bd882d77380
+   9977    9975 gyan              |       |       |       \_ bash /home/gyan/Projects/DataEngineering/final/task-a-pipeline/scripts/run_spark.sh 2026-12-09 60
+   9984    9977 gyan              |       |       |           \_ /usr/lib/jvm/java-21-openjdk-amd64/bin/java -cp /home/gyan/Projects/DataEngineering/final/task-a-pipeline/.venv/lib/python3.14/site-packages/pyspark/conf:/home/gyan/Projects/DataEngineering/final/task-a-pipeline/.venv/lib/python3.14/site-packages/pyspark/jars/slf4j-api-2.0.17.jar:/home/gyan/Projects/DataEngineering/final/task-a-pipeline/.venv/lib/python3.14/site-packages/pyspark/jars/* -Xmx1g -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dio.netty.allocator.type=pooled -Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED -Dderby.connection.requireAuthentication=false org.apache.spark.deploy.SparkSubmit --master local[2] /home/gyan/Projects/DataEngineering/final/task-a-pipeline/jobs/sales_summary.py --batch-date 2026-12-09 --data-dir /home/gyan/Projects/DataEngineering/final/task-a-pipeline/data --hold-seconds 60
+  10045    9984 gyan              |       |       |               \_ python3 /home/gyan/Projects/DataEngineering/final/task-a-pipeline/jobs/sales_summary.py --batch-date 2026-12-09 --data-dir /home/gyan/Projects/DataEngineering/final/task-a-pipeline/data --hold-seconds 60
+   8226    7618 gyan              |       |       \_ airflow worker -- LocalExecutor: <idle>
+   7599    7591 gyan              |       \_ airflow api_server -- host:0.0.0.0 port:8080
+   7601    7591 gyan              |       \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow triggerer
+   7622    7601 gyan              |           \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(7, 9, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin', '/usr/lib/python314.zip', '/usr/lib/python3.14', '/usr/lib/python3.14/lib-dynload', '/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/lib/python3.14/site-packages', '/home/gyan/airflow-taskA/config', '/home/gyan/airflow-taskA/plugins'], 'main_path': '/home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow', 'authkey_r': 11}) /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow triggerer
+   7661    7622 gyan              |           |   \_ airflow serve-logs
+   7662    7601 gyan              |           \_ /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/python /home/gyan/Projects/DataEngineering/Task-A-Data-Pipeline/.venv/bin/airflow triggerer
+
+## localhost TCP connections of the JVM and its Python child (Py4J)
+ESTAB 0      0                                     127.0.0.1:56702                                127.0.0.1:35215 users:(("python3",pid=10045,fd=4))        
+ESTAB 0      0                                     127.0.0.1:56718                                127.0.0.1:35215 users:(("python3",pid=10045,fd=6))        
+ESTAB 0      0                            [::ffff:127.0.0.1]:35215                       [::ffff:127.0.0.1]:56718 users:(("java",pid=9984,fd=288))          
+ESTAB 0      0                            [::ffff:127.0.0.1]:35215                       [::ffff:127.0.0.1]:56702 users:(("java",pid=9984,fd=287))          
