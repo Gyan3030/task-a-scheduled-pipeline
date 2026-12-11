@@ -81,3 +81,9 @@ date uses the new values.
 - `spark-submit` errors about versions: `unset SPARK_HOME` before starting Airflow, so the
   PySpark from `.venv` is used.
 - Java error: check `java -version` (17 or 21).
+
+## Results
+![All DAG runs](docs/screenshots/run_all.png)
+![A single successful run](docs/screenshots/run_single.png)
+
+Labelled process tree: [docs/process_tree.md](docs/process_tree.md)
