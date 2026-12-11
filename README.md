@@ -6,6 +6,21 @@ Airflow DAG -> shell script -> Python / `spark-submit`.
 compute_batch_date -> import_customers, import_products, import_orders (max 2 at once) -> spark_summary
 Postgres (container) -> data/raw/<date>/<table>/ -> data/result/<date>/
 ```
+## Workflow
+```mermaid
+flowchart TD
+    S["Airflow: daily 02:00 IST"] --> B["compute_batch_date"]
+    subgraph IMPORTS["run_import.sh, max 2 at once"]
+        C["import_customers"]
+        P["import_products"]
+        O["import_orders"]
+    end
+    B --> IMPORTS
+    DB[("PostgreSQL in Docker")] -.-> IMPORTS
+    IMPORTS --> R[("data/raw/batch_date")]
+    R --> K["spark_summary: run_spark.sh, spark-submit"]
+    K --> OUT[("data/result/batch_date")]
+```
 
 ## Requirements
 Linux (or WSL2 Ubuntu), Docker, Python 3.12+, Java 17 or 21, `pstree` (`psmisc`), `ss` (`iproute2`).
