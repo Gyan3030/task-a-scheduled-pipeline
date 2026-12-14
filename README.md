@@ -102,3 +102,6 @@ date uses the new values.
 ![A single successful run](docs/screenshots/run_single.png)
 
 Labelled process tree: [docs/process_tree.md](docs/process_tree.md)
+
+## Process tree (labelled)
+![Labelled process tree](docs/process_tree_labelled.png)
